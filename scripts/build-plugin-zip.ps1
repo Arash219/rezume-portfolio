@@ -21,31 +21,42 @@ if (Test-Path $zipPath) {
     Remove-Item $zipPath -Force
 }
 
-$excludeDirs = @("node_modules", ".git", "vendor")
-$tempRoot = Join-Path $env:TEMP "arash-helaleh-build-$PluginSlug"
-$tempPlugin = Join-Path $tempRoot $PluginSlug
+$resolvedPlugin = (Resolve-Path -LiteralPath $PluginPath).Path.TrimEnd('\', '/')
+$excludeAny     = @("node_modules", ".git")
+$excludeRoot    = @("vendor")
+$excludeFiles   = @("package-lock.json", "MAP.md.bak", ".gitignore")
 
-if (Test-Path $tempRoot) {
-    Remove-Item $tempRoot -Recurse -Force
-}
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-New-Item -ItemType Directory -Force -Path $tempPlugin | Out-Null
-
-Get-ChildItem -Path $PluginPath -Force | ForEach-Object {
-    if ($excludeDirs -contains $_.Name) {
-        return
+$zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    $files = Get-ChildItem -LiteralPath $resolvedPlugin -Recurse -File -Force | Where-Object {
+        $rel = $_.FullName.Substring($resolvedPlugin.Length).TrimStart('\', '/')
+        $segments = $rel -split '[\\/]'
+        if ($excludeRoot -contains $segments[0]) { return $false }
+        foreach ($seg in $segments) {
+            if ($excludeAny -contains $seg) { return $false }
+        }
+        if ($excludeFiles -contains $_.Name) { return $false }
+        if ($_.Name -match '\.(bak|zip|rar|node)$') { return $false }
+        return $true
     }
-    Copy-Item -Path $_.FullName -Destination (Join-Path $tempPlugin $_.Name) -Recurse -Force
+
+    foreach ($f in $files) {
+        $relPosix  = $f.FullName.Substring($resolvedPlugin.Length).TrimStart('\', '/').Replace('\', '/')
+        $entryName = "$PluginSlug/$relPosix"
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+            $zip,
+            $f.FullName,
+            $entryName,
+            [System.IO.Compression.CompressionLevel]::Optimal
+        ) | Out-Null
+    }
+} finally {
+    $zip.Dispose()
 }
 
-Compress-Archive -Path $tempPlugin -DestinationPath $zipPath -Force
-Remove-Item $tempRoot -Recurse -Force
-
 Write-Host ""
-Write-Host "Plugin ZIP created:" -ForegroundColor Green
+Write-Host "POSIX-compliant Plugin ZIP created:" -ForegroundColor Green
 Write-Host $zipPath
-Write-Host ""
-Write-Host "Next steps:"
-Write-Host "1. Copy demos/plugin/blueprint.template.json to demos/$PluginSlug/blueprint.json"
-Write-Host "2. Replace PLUGIN_NAME and PLUGIN_SLUG in the blueprint"
-Write-Host "3. Upload releases/$PluginSlug.zip to GitHub repo arash-helaleh-demos"

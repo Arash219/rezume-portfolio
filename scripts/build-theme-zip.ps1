@@ -28,26 +28,42 @@ if (Test-Path $zipPath) {
     Remove-Item $zipPath -Force
 }
 
-$excludeNames = @("node_modules", ".git", "package-lock.json", "MAP.md.bak")
-$tempRoot = Join-Path $env:TEMP "arash-helaleh-build-$ThemeSlug"
-$tempTheme = Join-Path $tempRoot $ThemeSlug
+$resolvedTheme = (Resolve-Path -LiteralPath $ThemePath).Path.TrimEnd('\', '/')
+$excludeAny    = @("node_modules", ".git")
+$excludeRoot   = @("vendor")
+$excludeFiles  = @("package-lock.json", "MAP.md.bak", ".gitignore")
 
-if (Test-Path $tempRoot) {
-    Remove-Item $tempRoot -Recurse -Force
-}
+Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-New-Item -ItemType Directory -Path $tempTheme | Out-Null
-
-Get-ChildItem -Path $ThemePath -Force | ForEach-Object {
-    if ($excludeNames -contains $_.Name) {
-        return
+$zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    $files = Get-ChildItem -LiteralPath $resolvedTheme -Recurse -File -Force | Where-Object {
+        $rel = $_.FullName.Substring($resolvedTheme.Length).TrimStart('\', '/')
+        $segments = $rel -split '[\\/]'
+        if ($excludeRoot -contains $segments[0]) { return $false }
+        foreach ($seg in $segments) {
+            if ($excludeAny -contains $seg) { return $false }
+        }
+        if ($excludeFiles -contains $_.Name) { return $false }
+        if ($_.Name -match '\.(bak|zip|rar|node)$') { return $false }
+        return $true
     }
-    Copy-Item -Path $_.FullName -Destination (Join-Path $tempTheme $_.Name) -Recurse -Force
-}
 
-Compress-Archive -Path $tempTheme -DestinationPath $zipPath -Force
-Remove-Item $tempRoot -Recurse -Force
+    foreach ($f in $files) {
+        $relPosix  = $f.FullName.Substring($resolvedTheme.Length).TrimStart('\', '/').Replace('\', '/')
+        $entryName = "$ThemeSlug/$relPosix"
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+            $zip,
+            $f.FullName,
+            $entryName,
+            [System.IO.Compression.CompressionLevel]::Optimal
+        ) | Out-Null
+    }
+} finally {
+    $zip.Dispose()
+}
 
 Write-Host ""
-Write-Host "Theme ZIP created:" -ForegroundColor Green
+Write-Host "POSIX-compliant Theme ZIP created:" -ForegroundColor Green
 Write-Host $zipPath
