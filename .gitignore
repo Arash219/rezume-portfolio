@@ -1,0 +1,34 @@
+# Ignore everything by default in WordPress webroot; whitelist custom code only.
+*
+!.gitignore
+!README.md
+
+# Custom scripts
+!scripts/
+!scripts/**
+
+# Whitelist custom theme (rezume) & custom plugin (project-demo-manager)
+!wp-content/
+wp-content/*
+!wp-content/themes/
+wp-content/themes/*
+!wp-content/themes/rezume/
+!wp-content/themes/rezume/**
+
+!wp-content/plugins/
+wp-content/plugins/*
+!wp-content/plugins/project-demo-manager/
+!wp-content/plugins/project-demo-manager/**
+
+# Never commit dependencies, archives, backups, or secrets
+**/node_modules/
+**/vendor/
+**/*.zip
+**/*.rar
+**/*.sql
+**/*.bak
+**/*.log
+**/.env
+**/.DS_Store
+**/Thumbs.db
+wp-config.php

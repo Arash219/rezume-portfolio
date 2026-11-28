@@ -1,0 +1,723 @@
+@import "tailwindcss";
+
+@source "../**/*.php";
+@source "./**/*.js";
+@source "../assets/js/**/*.js";
+
+/* ==========================================================================
+   [SECTION: Self-Hosted Persian Variable Font (Vazirmatn)]
+   ========================================================================== */
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./assets/fonts/Vazirmatn-Variable.woff2') format('woff2-variations'),
+       url('./assets/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   [SECTION: Refined Deep Glass 2.0 Theme Tokens (Option C)]
+   ========================================================================== */
+@theme {
+  --font-sans: 'Vazirmatn', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-bn: #7456FF;
+  --color-bn-bright: #8B73FF;
+  --color-bn-soft: #C4B5FD;
+  --color-myblack: #0B0B10;
+  --color-bgblack: #12121A;
+  --color-mygray: #A1A9BC;
+  --color-bgbn: rgba(116, 86, 255, 0.14);
+  --color-hoverbgbn: rgba(116, 86, 255, 0.30);
+}
+
+/* ==========================================================================
+   [SECTION: Base Typography, RTL & Accessibility]
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-myblack);
+  color: #f8fafc;
+  line-height: 1.8;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.has-custom-bg {
+  background-color: #0B0B10;
+  background-image: var(--site-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+body.has-custom-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 11, 16, var(--site-bg-overlay, 0.72));
+  pointer-events: none;
+}
+
+/* Accessible Focus Rings (WCAG 2.1 AA) */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #8B73FF;
+  outline-offset: 2px;
+}
+
+/* Skip Link */
+.rezume-skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background-color: #7456FF;
+  color: #ffffff;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: inset-block-start 0.2s ease;
+}
+
+.rezume-skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* BiDi & Tabular Digits */
+.rezume-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scroll Progress Hairline Bar */
+.rezume-scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 70;
+  height: 2px;
+  background: linear-gradient(90deg, #7456FF 0%, #C4B5FD 50%, #7456FF 100%);
+  transform-origin: right center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+html[dir="ltr"] .rezume-scroll-progress {
+  transform-origin: left center;
+}
+
+/* Ambient Controlled Violet Aura (Low GPU cost) */
+.rezume-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 40% at 15% 12%, rgba(116, 86, 255, 0.16) 0%, rgba(116, 86, 255, 0) 62%),
+    radial-gradient(45% 38% at 88% 28%, rgba(139, 115, 255, 0.11) 0%, rgba(116, 86, 255, 0) 60%),
+    radial-gradient(55% 40% at 50% 88%, rgba(116, 86, 255, 0.09) 0%, rgba(116, 86, 255, 0) 65%);
+}
+
+/* ==========================================================================
+   [SECTION: VisionOS Glass Surfaces (GSAP-Safe — No transition-transform)]
+   ========================================================================== */
+.glass-surface,
+.glass-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.032) 45%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 32px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  /* GSAP-safe: only transition visual colors/borders, never transform/opacity */
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.glass-surface::before,
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 26%,
+    transparent 55%
+  );
+}
+
+.glass-surface::after,
+.glass-card::after {
+  content: '';
+  position: absolute;
+  inset-inline: 1.5rem;
+  inset-block-start: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.44) 50%,
+    transparent
+  );
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(139, 115, 255, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 18px 44px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(116, 86, 255, 0.18),
+    0 0 28px rgba(116, 86, 255, 0.12);
+}
+
+.glass-pill {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+/* ==========================================================================
+   [SECTION: Header, Navigation & Mobile Drawer]
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(11, 11, 16, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+}
+
+.nav-link {
+  position: relative;
+  padding-inline: 0.25rem;
+  padding-block: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: #ffffff;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -2px;
+  inset-inline-start: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7456FF, #C4B5FD);
+  transition: width 0.28s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+/* Mobile Drawer */
+.rezume-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.rezume-mobile-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.rezume-mobile-drawer-panel {
+  width: min(85vw, 320px);
+  height: 100%;
+  border-inline-start: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 14, 22, 0.94);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[dir="rtl"] .rezume-mobile-drawer-panel {
+  transform: translateX(-100%);
+}
+
+.rezume-mobile-drawer.is-open .rezume-mobile-drawer-panel {
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   [SECTION: Buttons & Inputs]
+   ========================================================================== */
+.rezume-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, #7456FF 0%, #6344F5 100%);
+  padding-inline: 1.45rem;
+  padding-block: 0.78rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 26px rgba(116, 86, 255, 0.38);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.rezume-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 14px 32px rgba(116, 86, 255, 0.50);
+}
+
+.rezume-btn-primary:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.rezume-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  padding-inline: 1.4rem;
+  padding-block: 0.78rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f8fafc;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.rezume-btn-glass:hover {
+  border-color: rgba(139, 115, 255, 0.55);
+  background: rgba(116, 86, 255, 0.16);
+}
+
+.rezume-input {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  padding-inline: 1rem;
+  padding-block: 0.75rem;
+  font-size: 0.9rem;
+  color: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.rezume-input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.rezume-input:focus {
+  outline: none;
+  border-color: rgba(139, 115, 255, 0.7);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.rezume-select option {
+  background-color: #14141F;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   [SECTION: Hero VisionOS Portrait & Floating Pills]
+   ========================================================================== */
+.rezume-portrait-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rezume-portrait-glow {
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(116, 86, 255, 0.36) 0%, rgba(116, 86, 255, 0.08) 46%, transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.rezume-portrait-frame {
+  position: relative;
+  width: min(100%, 310px);
+  aspect-ratio: 4 / 5;
+  padding: 0.7rem;
+  border-radius: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 42px rgba(116, 86, 255, 0.16);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.rezume-float-pill {
+  position: absolute;
+  z-index: 10;
+  white-space: nowrap;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(18, 18, 28, 0.80);
+  padding-inline: 0.9rem;
+  padding-block: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #f8fafc;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 12px 28px rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Status Pulse Dot */
+.rezume-status-dot {
+  position: relative;
+  display: inline-flex;
+  height: 0.55rem;
+  width: 0.55rem;
+  border-radius: 9999px;
+}
+
+.rezume-status-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0.45;
+  animation: rezume-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes rezume-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Masked Line Reveal Wrapper (Persian-safe — never splits letters) */
+.rezume-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.1em;
+}
+
+.rezume-line-inner {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   [SECTION: Dynamic Grids & Project Cards]
+   ========================================================================== */
+.rezume-dynamic-grid {
+  display: grid;
+  width: 100%;
+  gap: 1.25rem;
+  grid-template-columns: repeat(var(--cols-mobile, 1), minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .rezume-dynamic-grid {
+    gap: 1.5rem;
+    grid-template-columns: repeat(var(--cols-laptop, 2), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .rezume-dynamic-grid {
+    grid-template-columns: repeat(var(--cols-desktop, 3), minmax(0, 1fr));
+  }
+}
+
+.rezume-dynamic-grid > .cards-grid-empty {
+  grid-column: 1 / -1;
+}
+
+.project-grid.is-loading {
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.featured-project-image {
+  display: flex;
+  min-height: 220px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.featured-project-image img {
+  width: 100%;
+  height: 100%;
+  max-height: 360px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   [SECTION: Vanilla JS RTL Slider (Testimonials & Single Project Hero)]
+   ========================================================================== */
+.rezume-slider {
+  position: relative;
+  width: 100%;
+}
+
+.rezume-slider-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.rezume-slider-track {
+  display: flex;
+  gap: 1.25rem;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.5rem;
+}
+
+.rezume-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rezume-slider-slide {
+  scroll-snap-align: start;
+  flex: 0 0 100%;
+}
+
+.rezume-slider--cards .rezume-slider-slide {
+  flex: 0 0 100%;
+}
+
+@media (min-width: 640px) {
+  .rezume-slider--cards .rezume-slider-slide {
+    flex: 0 0 calc(50% - 0.625rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .rezume-slider--cards .rezume-slider-slide {
+    flex: 0 0 calc(33.333% - 0.834rem);
+  }
+}
+
+.rezume-slider-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 16, 26, 0.75);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.rezume-slider-nav-btn:hover {
+  border-color: rgba(139, 115, 255, 0.6);
+  background: rgba(116, 86, 255, 0.28);
+}
+
+.rezume-slider-dot {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.28);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.rezume-slider-dot.is-active {
+  width: 1.75rem;
+  background: #7456FF;
+}
+
+/* ==========================================================================
+   [SECTION: Single Project Device Frame Switcher (Desktop / Mobile)]
+   ========================================================================== */
+.rezume-device-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.rezume-device-frame {
+  width: 100%;
+  transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rezume-device-frame--desktop {
+  max-width: 100%;
+}
+
+.rezume-device-frame--mobile {
+  max-width: 310px;
+  padding: 0.75rem;
+  border-radius: 2.25rem;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 10, 16, 0.9);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.rezume-device-frame--mobile .project-hero-wrap {
+  aspect-ratio: 9 / 16;
+  border-radius: 1.5rem;
+}
+
+.project-hero-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.project-full-desc p + p {
+  margin-block-start: 1rem;
+}
+
+/* ==========================================================================
+   [SECTION: Process Horizontal Track (GSAP Pinned on Desktop)]
+   ========================================================================== */
+.rezume-process-viewport {
+  overflow: hidden;
+}
+
+.rezume-process-track {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .rezume-process-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    width: max-content;
+  }
+
+  .rezume-process-card {
+    width: 360px;
+    flex: 0 0 auto;
+  }
+}
+
+/* ==========================================================================
+   [SECTION: Back-To-Top Floating Button]
+   ========================================================================== */
+.rezume-back-to-top {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 60;
+  display: flex;
+  height: 3rem;
+  width: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #7456FF, #5B3DF5);
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(116, 86, 255, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.75rem);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+
+.rezume-back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   [SECTION: Reduced Motion Accessibility (WCAG 2.1)]
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .rezume-slider-track {
+    scroll-behavior: auto;
+  }
+}

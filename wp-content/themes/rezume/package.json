@@ -1,0 +1,16 @@
+{
+  "name": "rezume",
+  "private": true,
+  "scripts": {
+    "watch": "npx @tailwindcss/cli -i ./src/style_tailwind.css -o ./style_tailwindcss.css --watch",
+    "build": "npx @tailwindcss/cli -i ./src/style_tailwind.css -o ./style_tailwindcss.css --minify"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.7",
+    "tailwindcss": "^4.1.7"
+  },
+  "devDependencies": {
+    "gsap": "^3.15.1",
+    "vazirmatn": "^33.0.3"
+  }
+}
