@@ -17,6 +17,11 @@ function rezume_output_seo_and_schema() {
 		return;
 	}
 
+	// Avoid duplicating meta description / Open Graph / JSON-LD when a dedicated SEO plugin is active.
+	if ( defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'AIOSEO_VERSION' ) ) {
+		return;
+	}
+
 	$opts      = rezume_get_theme_options();
 	$site_name = get_bloginfo( 'name' );
 	$is_en     = rezume_is_en();

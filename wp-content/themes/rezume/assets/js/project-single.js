@@ -94,7 +94,7 @@
 		const maxScale = 4;
 
 		function currentList() {
-			return state.group === 'gallery' ? data.gallery || [] : data.slider || [];
+			return Array.isArray(data[state.group]) ? data[state.group] : [];
 		}
 
 		function applyTransform() {

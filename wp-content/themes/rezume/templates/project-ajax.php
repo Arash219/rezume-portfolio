@@ -80,8 +80,7 @@ function rezume_render_project_card() {
 	$project_url   = rezume_url_with_lang( get_permalink( $post_id ) );
 	$tags          = get_the_terms( $post_id, 'post_tag' );
 	$project_title = rezume_get_localized_title( $post_id );
-	$category      = rezume_get_project_primary_category( $post_id );
-	$category_name = $category ? rezume_get_localized_term_name( $category ) : '';
+	$categories    = rezume_get_project_categories( $post_id );
 	$case_study    = rezume_get_project_case_study( $post_id );
 	?>
 	<article class="project-item glass-card glass-card-hover group relative flex flex-col overflow-hidden p-3 sm:p-3.5" data-gsap-batch-item>
@@ -102,14 +101,23 @@ function rezume_render_project_card() {
 				<span class="absolute start-2.5 top-2.5 rounded-full border border-emerald-400/35 bg-myblack/75 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur-md">
 					<?php echo esc_html( $case_study['metric'] ); ?>
 				</span>
-			<?php elseif ( $category_name ) : ?>
-				<span class="absolute start-2.5 top-2.5 rounded-full border border-white/15 bg-myblack/70 px-2.5 py-1 text-[11px] font-medium text-white/85 backdrop-blur-md">
-					<?php echo esc_html( $category_name ); ?>
-				</span>
 			<?php endif; ?>
 		</div>
 
-		<div class="relative z-[1] flex flex-1 flex-col gap-2.5 px-1 pb-1 pt-4 text-start">
+		<div class="relative z-[1] flex flex-1 flex-col gap-2.5 px-1 pb-1 pt-3.5 text-start">
+			<?php if ( ! empty( $categories ) ) : ?>
+				<div class="flex flex-wrap items-center gap-1.5" aria-label="<?php echo esc_attr( rezume_t( 'دسته‌بندی‌های پروژه', 'Project categories' ) ); ?>">
+					<?php foreach ( $categories as $cat_term ) : ?>
+						<?php $cat_label = rezume_get_localized_term_name( $cat_term ); ?>
+						<?php if ( '' !== $cat_label ) : ?>
+							<span class="inline-flex items-center gap-1 rounded-full border border-bn/30 bg-bn/12 px-2.5 py-0.5 text-[11px] font-semibold text-bn-soft">
+								<?php rezume_icon( 'layers', 'h-3 w-3 shrink-0' ); ?>
+								<span><?php echo esc_html( $cat_label ); ?></span>
+							</span>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
 			<div class="flex items-start justify-between gap-2">
 				<h3 class="text-base font-bold leading-snug text-white sm:text-lg">
 					<a href="<?php echo esc_url( $project_url ); ?>" class="after:absolute after:inset-0 focus-visible:outline-none">

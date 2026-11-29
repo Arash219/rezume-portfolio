@@ -505,30 +505,66 @@ function rezume_get_project_slider( $post_id = 0 ) {
 }
 
 /**
- * Dedicated mobile preview screenshot URL for a project (or fallback to first image slide).
+ * Dedicated mobile preview screenshot data for a project.
+ * Returns null when no real mobile screenshot was uploaded (never fakes mobile with desktop slide).
  *
  * @param int $post_id Post ID.
- * @return string
+ * @return array{id: int, url: string, full: string}|null
  */
 function rezume_get_project_mobile_image( $post_id = 0 ) {
 	$post_id   = $post_id ? (int) $post_id : get_the_ID();
 	$mobile_id = absint( get_post_meta( $post_id, 'project_mobile_image', true ) );
 
-	if ( $mobile_id && wp_attachment_is_image( $mobile_id ) ) {
-		$url = wp_get_attachment_image_url( $mobile_id, 'large' );
-		if ( $url ) {
-			return $url;
-		}
+	if ( ! $mobile_id || ! wp_attachment_is_image( $mobile_id ) ) {
+		return null;
 	}
 
-	$slides = rezume_get_project_slider( $post_id );
-	foreach ( $slides as $slide ) {
-		if ( 'image' === $slide['type'] && ! empty( $slide['url'] ) ) {
-			return (string) $slide['url'];
-		}
+	$url = wp_get_attachment_image_url( $mobile_id, 'large' );
+	if ( ! $url ) {
+		return null;
 	}
 
-	return '';
+	$full = wp_get_attachment_image_url( $mobile_id, 'full' );
+
+	return array(
+		'id'   => $mobile_id,
+		'url'  => (string) $url,
+		'full' => $full ? (string) $full : (string) $url,
+	);
+}
+
+/**
+ * Safe video embed URL validator (works even if an older project-demo-manager version is active).
+ *
+ * @param string $url Embed URL to validate.
+ * @return bool
+ */
+function rezume_is_trusted_video_embed_url( $url ) {
+	if ( class_exists( 'PDM_Project_Fields' ) && method_exists( 'PDM_Project_Fields', 'is_trusted_video_embed_url' ) ) {
+		return PDM_Project_Fields::is_trusted_video_embed_url( $url );
+	}
+
+	$parts = wp_parse_url( trim( (string) $url ) );
+	if ( ! is_array( $parts ) || empty( $parts['host'] ) || empty( $parts['scheme'] ) ) {
+		return false;
+	}
+
+	if ( 'https' !== strtolower( (string) $parts['scheme'] ) ) {
+		return false;
+	}
+
+	$host = strtolower( (string) $parts['host'] );
+	$path = isset( $parts['path'] ) ? (string) $parts['path'] : '';
+
+	if ( in_array( $host, array( 'aparat.com', 'www.aparat.com' ), true ) ) {
+		return (bool) preg_match( '#^/video/video/embed/videohash/[a-zA-Z0-9_-]{3,32}(?:/.*)?$#', $path );
+	}
+
+	if ( in_array( $host, array( 'www.youtube.com', 'youtube.com', 'www.youtube-nocookie.com', 'youtube-nocookie.com' ), true ) ) {
+		return (bool) preg_match( '#^/embed/[a-zA-Z0-9_-]{6,20}/?$#', $path );
+	}
+
+	return false;
 }
 
 /**
@@ -666,7 +702,7 @@ function rezume_get_localized_meta( $post_id, $key ) {
 }
 
 /**
- * Localized taxonomy term name from term meta name_en.
+ * Localized taxonomy term name from term meta name_en with built-in common fallbacks.
  *
  * @param WP_Term|int|null $term Term object or ID.
  * @return string
@@ -684,6 +720,24 @@ function rezume_get_localized_term_name( $term ) {
 		$en = get_term_meta( (int) $term->term_id, 'name_en', true );
 		if ( is_string( $en ) && '' !== trim( $en ) ) {
 			return trim( $en );
+		}
+
+		$normalized = trim( rezume_normalize_persian_chars( (string) $term->name ) );
+		$fallbacks  = array(
+			'وب سایت'  => 'Website',
+			'وب‌سایت'  => 'Website',
+			'وبسایت'   => 'Website',
+			'قالب'     => 'Theme',
+			'افزونه'   => 'Plugin',
+			'پلاگین'   => 'Plugin',
+			'بازی'     => 'Game',
+			'پلتفرم'   => 'Platform',
+			'فروشگاهی' => 'E-Commerce',
+			'فروشگاه'  => 'E-Commerce',
+			'طراحی UI' => 'UI Design',
+		);
+		if ( isset( $fallbacks[ $normalized ] ) ) {
+			return $fallbacks[ $normalized ];
 		}
 	}
 
@@ -787,20 +841,32 @@ function rezume_get_project_full_desc( $post_id = 0 ) {
 }
 
 /**
- * Primary project category term.
+ * All project category terms assigned to a project.
+ *
+ * @param int $post_id Post ID.
+ * @return WP_Term[]
+ */
+function rezume_get_project_categories( $post_id = 0 ) {
+	$post_id = $post_id ? (int) $post_id : get_the_ID();
+	$terms   = get_the_terms( $post_id, 'project_cat' );
+
+	if ( empty( $terms ) || is_wp_error( $terms ) ) {
+		return array();
+	}
+
+	return array_values( $terms );
+}
+
+/**
+ * Primary project category term (backwards-compatible helper).
  *
  * @param int $post_id Post ID.
  * @return WP_Term|null
  */
 function rezume_get_project_primary_category( $post_id = 0 ) {
-	$post_id = $post_id ? (int) $post_id : get_the_ID();
-	$terms   = get_the_terms( $post_id, 'project_cat' );
+	$terms = rezume_get_project_categories( $post_id );
 
-	if ( empty( $terms ) || is_wp_error( $terms ) ) {
-		return null;
-	}
-
-	return $terms[0];
+	return ! empty( $terms ) ? $terms[0] : null;
 }
 
 /**

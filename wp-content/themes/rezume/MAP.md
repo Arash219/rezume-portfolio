@@ -4,8 +4,8 @@
 ## AUTO-GENERATED PROJECT INDEX (rezume)
 
 - **Project Root:** `C:\laragon\www\rezome\wp-content\themes\rezume`
-- **Generated:** `2026-11-28 22:00:02` (Scan time: `339ms`, Zero LLM Tokens)
-- **Summary:** `101` source files scanned | `20537` total lines | `11` large files (>=500 lines) | `0` Elementor widgets | `10` hooks/endpoints
+- **Generated:** `2026-11-28 22:46:01` (Scan time: `327ms`, Zero LLM Tokens)
+- **Summary:** `101` source files scanned | `20729` total lines | `11` large files (>=500 lines) | `0` Elementor widgets | `10` hooks/endpoints
 
 ## 1. Large Files (>=500 Lines) — Never Read Full File (فایل‌های بزرگ — کل فایل را نخوان)
 
@@ -13,15 +13,15 @@
 |---|---:|---|---|
 | `src/codestar-framework-2.3.1/samples/admin-options.php` | 3813 | `class \|function \w+\(` | Use grep: class \|function \w+\( |
 | `src/codestar-framework-2.3.1/fields/typography/google-fonts.php` | 1607 | `class \|function \w+\(` | L4: csf_get_google_fonts() |
-| `templates/project-helpers.php` | 896 | `class \|function \w+\(` | L18: rezume_normalize_persian_chars(), L28: rezume_to_ascii_digits(), L42: rezume_normalize_external_url(), L62: rezume_is_gsap_enabled(), L76: rezume_get_availability_status(), L122: rezume_get_hero_badges(), L153: rezume_get_metrics_items(), L206: rezume_get_process_steps(), L268: rezume_get_experience_items(), L302: rezume_get_theme_skills_list() |
+| `templates/project-helpers.php` | 932 | `class \|function \w+\(` | L18: rezume_normalize_persian_chars(), L28: rezume_to_ascii_digits(), L42: rezume_normalize_external_url(), L62: rezume_is_gsap_enabled(), L76: rezume_get_availability_status(), L122: rezume_get_hero_badges(), L153: rezume_get_metrics_items(), L206: rezume_get_process_steps(), L268: rezume_get_experience_items(), L302: rezume_get_theme_skills_list() |
 | `templates/theme_option.php` | 860 | `class \|function \w+\(` | Use grep: class \|function \w+\( |
 | `src/codestar-framework-2.3.1/classes/setup.class.php` | 807 | `class \|function \w+\(` | L11: CSF_Setup, L806: CSF, L42: init(), L84: setup(), L255: createOptions(), L260: createCustomizeOptions(), L265: createMetabox(), L270: createNavMenuOptions(), L275: createShortcoder(), L280: createTaxonomyOptions(), L285: createProfileOptions(), L290: createWidget() |
-| `src/style_tailwind.css` | 723 | `^\.[a-zA-Z_-]+\|@theme\|@utility` | Use grep: ^\.[a-zA-Z_-]+\|@theme\|@utility |
+| `src/style_tailwind.css` | 739 | `^\.[a-zA-Z_-]+\|@theme\|@utility` | Use grep: ^\.[a-zA-Z_-]+\|@theme\|@utility |
 | `src/codestar-framework-2.3.1/classes/admin-options.class.php` | 665 | `class \|function \w+\(` | L11: CSF_Options, L121: instance(), L126: add_admin_bar_menu(), L164: ajax_save(), L177: get_default(), L187: save_defaults(), L204: set_options(), L340: save_options(), L357: get_options(), L378: add_admin_menu(), L415: add_page_on_load() |
+| `src/main.js` | 651 | `function \w+\|const \w+ =\|addEventListener` | L7: prefersReducedMotion=>, L10: rezumeI18n(), L20: initMobileDrawer(), L29: setOpen(), L60: initActiveNavSpy(), L97: initRezumeSliders(), L126: getMetrics(), L137: updateDots(), L148: scrollToIndex(), L164: syncControls() |
+| `single-project.php` | 558 | `class \|function \w+\(` | Use grep: class \|function \w+\( |
 | `functions.php` | 556 | `class \|function \w+\(` | L20: rezume_get_version(), L30: rezume_register_gsap_assets(), L62: add_theme_scripts(), L119: rezume_preload_fonts(), L128: rezume_project_canvas_mode(), L138: setup_theme(), L169: rezume_allowed_upload_mimes(), L191: rezume_sanitize_svg_upload(), L273: admin_svg_fix(), L283: rezume_get_theme_options() |
 | `src/codestar-framework-2.3.1/fields/typography/typography.php` | 544 | `class \|function \w+\(` | L11: CSF_Field_typography, L21: render(), L320: create_select(), L348: enqueue(), L427: enqueue_google_fonts(), L483: output() |
-| `single-project.php` | 541 | `class \|function \w+\(` | Use grep: class \|function \w+\( |
-| `src/main.js` | 536 | `function \w+\|const \w+ =\|addEventListener` | L7: prefersReducedMotion=>, L10: rezumeI18n(), L20: initMobileDrawer(), L29: setOpen(), L60: initActiveNavSpy(), L97: initRezumeSliders(), L123: getStepWidth(), L133: scrollToIndex(), L144: updateDots(), L205: initTextToggles() |
 
 ## 2. Module & File Index (مسیر فایل‌های اصلی)
 
@@ -33,7 +33,7 @@
 | `functions.php` | 556 | Shared Helper Functions | L20: rezume_get_version(), L30: rezume_register_gsap_assets(), L62: add_theme_scripts(), L119: rezume_preload_fonts(), L128: rezume_project_canvas_mode(), ... (+20 more) |
 | `header.php` | 143 | PHP Module / Class | — |
 | `index.php` | 25 | PHP Module / Class | — |
-| `single-project.php` | 541 | PHP Module / Class | — |
+| `single-project.php` | 558 | PHP Module / Class | — |
 | `src/codestar-framework-2.3.1/classes/abstract.class.php` | 195 | PHP Module / Class | L12: CSF_Abstract, L27: collect_output_css_and_typography(), L31: recursive_output_css(), L132: pre_tabs(), L160: pre_sections(), L179: pre_fields() |
 | `src/codestar-framework-2.3.1/classes/admin-options.class.php` | 665 | PHP Module / Class | L11: CSF_Options, L121: instance(), L126: add_admin_bar_menu(), L164: ajax_save(), L177: get_default(), L187: save_defaults(), ... (+8 more) |
 | `src/codestar-framework-2.3.1/classes/fields.class.php` | 405 | PHP Module / Class | L11: CSF_Fields, L21: field_name(), L36: field_attributes(), L67: field_before(), L71: field_after(), L82: field_data(), ... (+1 more) |
@@ -104,14 +104,14 @@
 | `src/codestar-framework-2.3.1/views/relnotes.php` | 351 | PHP Module / Class | — |
 | `src/codestar-framework-2.3.1/views/support.php` | 5 | PHP Module / Class | — |
 | `src/codestar-framework-2.3.1/views/welcome.php` | 139 | PHP Module / Class | L11: CSF_Welcome, L28: instance(), L35: add_about_menu(), L39: add_page_welcome(), L78: add_plugin_action_links(), L91: add_plugin_row_meta(), ... (+1 more) |
-| `src/main.js` | 536 | Frontend Script | L7: prefersReducedMotion=>, L10: rezumeI18n(), L20: initMobileDrawer(), L29: setOpen(), L60: initActiveNavSpy(), ... (+13 more) |
-| `src/style_tailwind.css` | 723 | CSS Source (Compile Required) | — |
+| `src/main.js` | 651 | Frontend Script | L7: prefersReducedMotion=>, L10: rezumeI18n(), L20: initMobileDrawer(), L29: setOpen(), L60: initActiveNavSpy(), ... (+15 more) |
+| `src/style_tailwind.css` | 739 | CSS Source (Compile Required) | — |
 | `style.css` | 17 | Compiled / Frontend Stylesheet | — |
 | `style_tailwindcss.css` | 2 | Compiled / Frontend Stylesheet | — |
 | `templates/comments.php` | 151 | PHP Render Template | — |
 | `templates/contact-form.php` | 360 | PHP Render Template | L17: rezume_get_inquiry_project_types(), L32: rezume_get_inquiry_budgets(), L45: rezume_render_contact_form(), L186: rezume_get_contact_rate_key(), L194: rezume_handle_contact_message(), ... (+1 more) |
 | `templates/featured-project.php` | 105 | PHP Render Template | — |
-| `templates/hero.php` | 217 | PHP Render Template | — |
+| `templates/hero.php` | 225 | PHP Render Template | — |
 | `templates/icons.php` | 81 | PHP Render Template | L19: rezume_get_icon(), L78: rezume_icon() |
 | `templates/metrics-process.php` | 77 | PHP Render Template | — |
 | `templates/post-i18n.php` | 156 | PHP Render Template | L16: rezume_i18n_post_types(), L20: rezume_get_localized_title(), L33: rezume_get_localized_content_raw(), L47: rezume_get_localized_plain_content(), L57: rezume_get_localized_comment_role(), ... (+3 more) |
@@ -120,7 +120,7 @@
 | `templates/POSTtype_project.php` | 67 | PHP Render Template | L12: post_type_project(), L59: rezume_maybe_flush_project_rewrites() |
 | `templates/project.php` | 74 | PHP Render Template | — |
 | `templates/project-ajax.php` | 182 | PHP Render Template | L17: rezume_render_project_cards(), L59: rezume_get_project_cards_html(), L68: rezume_render_project_card(), L165: rezume_filter_projects_ajax(), L179: rezume_register_project_tags() |
-| `templates/project-helpers.php` | 896 | PHP Render Template | L18: rezume_normalize_persian_chars(), L28: rezume_to_ascii_digits(), L42: rezume_normalize_external_url(), L62: rezume_is_gsap_enabled(), L76: rezume_get_availability_status(), ... (+24 more) |
+| `templates/project-helpers.php` | 932 | PHP Render Template | L18: rezume_normalize_persian_chars(), L28: rezume_to_ascii_digits(), L42: rezume_normalize_external_url(), L62: rezume_is_gsap_enabled(), L76: rezume_get_availability_status(), ... (+25 more) |
 | `templates/seo-schema.php` | 142 | PHP Render Template | L15: rezume_output_seo_and_schema() |
 | `templates/skills.php` | 156 | PHP Render Template | — |
 | `templates/taxonomy_for_comment.php` | 40 | PHP Render Template | L12: create_taxonomies_for_comment() |

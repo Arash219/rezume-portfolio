@@ -535,6 +535,22 @@ html[dir="rtl"] .rezume-mobile-drawer-panel {
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding-block: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rezume-slider-track.is-draggable {
+  cursor: grab;
+}
+
+.rezume-slider-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+
+.rezume-slider-track.is-dragging * {
+  user-select: none;
 }
 
 .rezume-slider-track::-webkit-scrollbar {

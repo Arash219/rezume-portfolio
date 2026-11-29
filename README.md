@@ -1,54 +1,36 @@
-# Rezume Portfolio (`rezume` v2.0.0 + `project-demo-manager` v2.2.0)
+# Rezume Portfolio (`rezume` v2.0.4 + `project-demo-manager` v2.2.0 + `rezume-login-shield` v1.0.0)
 
-وب‌سایت رزومه و نمونه‌کار اختصاصی **آرش هلاله** — بازطراحی‌شده با سیستم **Refined Deep Glass 2.0**، انیمیشن‌های **GSAP v3 + ScrollTrigger**، دوزبانه **فارسی (RTL) / انگلیسی (LTR)**، بدون CDN خارجی و ایمن‌سازی‌شده طبق چک‌لیست OWASP / WordPress Security.
+وب‌سایت رزومه و نمونه‌کار اختصاصی **آرش هلاله** (`arash-h.ir`) — طراحی‌شده با سیستم **Refined Deep Glass 2.0**، انیمیشن‌های **GSAP v3 + ScrollTrigger**، دوزبانه **فارسی (RTL) / انگلیسی (LTR)**، بدون وابستگی به CDN خارجی و ایمن‌سازی‌شده طبق چک‌لیست OWASP / WordPress Security.
 
----
+## پیش‌نمایش (Screenshots)
 
-## Checkpoint Summary — `v2.0.0` (2026-11-28)
-
-| Component | Version | Notes |
+| نمای دسکتاپ (Hero) | بخش‌ها و فرآیند همکاری | نمای موبایل |
 |---|---|---|
-| Theme `wp-content/themes/rezume` | **`2.0.0`** | Refined Deep Glass 2.0, Tailwind v4 (`55.2 KB` minified), self-hosted `Vazirmatn-Variable.woff2` + Inline SVG icons + `GSAP v3.15.1` + `ScrollTrigger`, `screenshot.jpg` (`1200×900`) |
-| Plugin `wp-content/plugins/project-demo-manager` | **`2.2.0`** | Bilingual Case Study fields (Challenge/Solution/Result/KPI), Mobile Preview image picker, strict video embed host allowlist, Admin DOM XSS fix, skill index `0` bug fix |
-
-### Security & Quality Highlights
-- Zero external CDN dependencies (eliminated Tailwind Play CDN v3, Font Awesome CDN, Google Fonts, jQuery CDN, Owl Carousel CDN).
-- Remediated all 12 security audit findings (`[SEC-01]`–`[SEC-12]`): admin-only sanitized SVG uploads, `wp_parse_url()` HTTPS allowlist for Aparat/YouTube embeds, Admin DOM XSS fix, contact form transient rate limiting + honeypot + min fill time, admin-only `message` CPT, secure `rezume_lang` cookie flags, `ABSPATH` guards, explicit nonces, and `0 vulnerabilities` in `npm audit`.
-- Verified with `php -l` (33/33 pass), `phpcs` security/enqueue sniffs (`0 errors`), `semgrep` (359 rules, `0 findings`), unit tests, and live browser Visual QA (Desktop RTL, Mobile 390px + Drawer, Desktop LTR).
+| ![Rezume Desktop Hero](docs/screenshots/rezume-home-desktop.webp) | ![Rezume Sections](docs/screenshots/rezume-sections-desktop.webp) | ![Rezume Mobile](docs/screenshots/rezume-mobile.webp) |
 
 ---
 
-## راهنمای انتقال و استقرار روی سایت اصلی (Production Deploy)
+## وضعیت ماژول‌ها (Checkpoint)
 
-۱. **آپلود قالب و پلاگین:**
-   - فایل آماده `demos/releases/rezume.zip` را از مسیر **نمایش ← پوسته‌ها ← افزودن پوسته جدید ← بارگذاری پوسته** نصب و فعال کنید.
-   - فایل آماده `demos/releases/project-demo-manager.zip` را از مسیر **افزونه‌ها ← افزودن ← بارگذاری افزونه** نصب و فعال کنید.
-   - *(یا پوشه‌های `wp-content/themes/rezume` و `wp-content/plugins/project-demo-manager` را مستقیم روی هاست جایگزین کنید.)*
+| ماژول | مسیر | نسخه | کاربرد و ویژگی‌ها |
+|---|---|---|---|
+| قالب `Rezume` | `wp-content/themes/rezume/` | **`2.0.4`** | Refined Deep Glass 2.0، Tailwind CSS v4 (فشرده و بدون CDN)، فونت خودمیزبان `Vazirmatn-Variable.woff2`، آیکن‌های Inline SVG، انیمیشن‌های `GSAP v3.15.1` + `ScrollTrigger` با `matchMedia()`، اسلایدر وانیلا RTL، فیلتر AJAX پروژه‌ها، سوییچر نمایش دسکتاپ/موبایل، Schema JSON-LD و سئو تکنیکال |
+| افزونه `Project Demo Manager` | `wp-content/plugins/project-demo-manager/` | **`2.2.0`** | فیلدهای دوزبانه مطالعه موردی (چالش، راه‌حل، نتیجه، KPI)، انتخابگر اسکرین‌شات موبایل، گالری/اسلایدر پروژه، allowlist امن برای embed ویدیو (آپارات/یوتیوب)، یکپارچگی Dynamic Tags المنتور |
+| افزونه `Rezume Login Shield` | `wp-content/plugins/rezume-login-shield/` | **`1.0.0`** | محافظت سبک و بومی صفحه ورود وردپرس بدون API خارجی: چالش ریاضی فارسی/انگلیسی، Honeypot، محدودیت نرخ تلاش ناموفق (8 تلاش / 15 دقیقه) و غیرفعال‌سازی XML-RPC |
 
-۲. **پاکسازی افزونه‌های بلااستفاده روی سایت اصلی:**
-   - در صورت عدم نیاز، افزونه‌های سنگین استفاده‌نشده (`Elementor`، `Elementor Pro`، `Persian Elementor`، `ACF`، `Classic Widgets`) و فایل‌های `.zip`/`.rar` بکاپ را از `wp-content/` هاست پاک کنید.
+## برجستگی‌های امنیتی و فنی
+- **صفر وابستگی CDN خارجی:** حذف کامل Tailwind Play CDN، Font Awesome CDN، Google Fonts، jQuery CDN و Owl Carousel CDN.
+- **ایمن‌سازی کامل:** رفع ۱۲ یافته ممیزی امنیتی (`[SEC-01]`–`[SEC-12]`): سینی‌تایز XML/XPath آپلود SVG فقط برای ادمین، allowlist دقیق `wp_parse_url()` برای iframe ویدیو، رفع Admin DOM XSS، Rate Limiting + Honeypot فرم تماس، CPT پیام‌ها فقط برای مدیران (`manage_options`)، کوکی امن `rezume_lang` و گارد `ABSPATH`.
+- **تایید کیفیت:** `php -l` (`34/34 PASS`)، `Semgrep p/php` (`0 findings`) و بررسی بصری زنده دسکتاپ و موبایل.
 
-۳. **تنظیمات نهایی در پیشخوان وردپرس:**
-   - **تنظیمات ← پیوندهای یکتا:** یک‌بار روی «ذخیره تغییرات» کلیک کنید تا Rewrite Rules پروژه تازه شود.
-   - **تنظیمات قالب ← تنظیمات پروفایل و هیرو:** عکس پرتره، فایل PDF رزومه، وضعیت همکاری (`availability_status`) و بج‌های شناور را تنظیم کنید.
-   - **تنظیمات قالب ← تنظیمات ظاهری و انیمیشن GSAP:** سوییچ `enable_gsap_animations` را روشن نگه دارید و تعداد ستون پروژه‌ها در دسکتاپ را روی `3` قرار دهید.
-   - **تنظیمات قالب ← آمار کلیدی و فرآیند همکاری:** اعداد و مراحل اختصاصی خودتان را ثبت کنید.
-   - **پروژه‌ها:** برای هر پروژه فیلدهای جدید **چالش، راه‌حل، نتیجه، شاخص KPI** و **اسکرین‌شات نمای موبایل** را تکمیل کنید.
-
-۴. **امنیت هاست پروداکشن:**
-   - در `wp-config.php` هاست مطمئن شوید `define( 'WP_DEBUG_DISPLAY', false );` و `define( 'DISALLOW_FILE_EDIT', true );` فعال است.
-   - پوشه‌های محلی `demo-base/`، `demo-live/`، `demos/` و `scripts/` را روی روت سایت اصلی آپلود نکنید.
-
----
-
-## Local Build Commands (Windows PowerShell)
+## دستورات بیلد محلی (Windows PowerShell)
 
 ```powershell
-# Compile minified Tailwind v4 CSS
+# کامپایل فشرده Tailwind CSS v4
 cd wp-content\themes\rezume
 npm.cmd run build
 
-# Build fresh deployable ZIPs
+# ساخت بسته‌های ZIP آماده آپلود روی هاست لینوکسی (POSIX-safe)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-theme-zip.ps1 -ThemeSlug rezume -ThemePath .\wp-content\themes\rezume
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build-plugin-zip.ps1 -PluginSlug project-demo-manager -PluginPath .\wp-content\plugins\project-demo-manager
 ```

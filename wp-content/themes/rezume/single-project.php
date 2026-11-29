@@ -29,8 +29,7 @@ while ( have_posts() ) :
 	$gallery        = rezume_get_project_gallery( $post_id );
 	$slides         = rezume_get_project_slider( $post_id );
 	$mobile_image   = rezume_get_project_mobile_image( $post_id );
-	$category       = rezume_get_project_primary_category( $post_id );
-	$category_name  = $category ? rezume_get_localized_term_name( $category ) : '';
+	$categories     = rezume_get_project_categories( $post_id );
 	$adjacent       = rezume_get_adjacent_projects( $post_id );
 
 	$slider_lightbox = array();
@@ -54,6 +53,7 @@ while ( have_posts() ) :
 	$lightbox_payload = array(
 		'slider'  => array_values( $slider_lightbox ),
 		'gallery' => array_values( $gallery_lightbox ),
+		'mobile'  => $mobile_image ? array( $mobile_image['full'] ) : array(),
 	);
 
 	$is_rtl       = ! rezume_is_en();
@@ -99,49 +99,53 @@ while ( have_posts() ) :
 		<section class="glass-surface p-4 sm:p-6 lg:p-8" data-gsap-reveal>
 			<div class="relative z-[1] grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
 
-				<!-- Interactive Media & Desktop/Mobile Switcher -->
+				<!-- Interactive Media & Optional Desktop/Mobile Switcher -->
 				<div class="order-1 flex flex-col gap-4 lg:order-2 lg:col-span-6">
 					<?php if ( ! empty( $slides ) ) : ?>
-						<div class="flex flex-wrap items-center justify-between gap-2">
-							<div class="glass-pill inline-flex items-center gap-1 rounded-full p-1" role="group" aria-label="<?php echo esc_attr( rezume_t( 'تغییر نمای پیش‌نمایش', 'Switch preview viewport' ) ); ?>">
-								<button
-									type="button"
-									class="inline-flex items-center gap-1.5 rounded-full bg-bn px-3 py-1.5 text-xs font-semibold text-white transition-colors"
-									data-viewport-mode="desktop"
-									aria-pressed="true"
-								>
-									<?php rezume_icon( 'monitor', 'h-3.5 w-3.5' ); ?>
-									<span><?php echo esc_html( rezume_t( 'نمای دسکتاپ', 'Desktop' ) ); ?></span>
-								</button>
-								<button
-									type="button"
-									class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:text-white"
-									data-viewport-mode="mobile"
-									aria-pressed="false"
-								>
-									<?php rezume_icon( 'smartphone', 'h-3.5 w-3.5' ); ?>
-									<span><?php echo esc_html( rezume_t( 'نمای موبایل', 'Mobile' ) ); ?></span>
-								</button>
-							</div>
+						<?php if ( $mobile_image || $slide_count > 1 ) : ?>
+							<div class="flex flex-wrap items-center <?php echo $mobile_image ? 'justify-between' : 'justify-end'; ?> gap-2">
+								<?php if ( $mobile_image ) : ?>
+									<div class="glass-pill inline-flex items-center gap-1 rounded-full p-1" role="group" aria-label="<?php echo esc_attr( rezume_t( 'تغییر نمای پیش‌نمایش', 'Switch preview viewport' ) ); ?>">
+										<button
+											type="button"
+											class="inline-flex items-center gap-1.5 rounded-full bg-bn px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+											data-viewport-mode="desktop"
+											aria-pressed="true"
+										>
+											<?php rezume_icon( 'monitor', 'h-3.5 w-3.5' ); ?>
+											<span><?php echo esc_html( rezume_t( 'نمای دسکتاپ', 'Desktop' ) ); ?></span>
+										</button>
+										<button
+											type="button"
+											class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-white/75 transition-colors hover:text-white"
+											data-viewport-mode="mobile"
+											aria-pressed="false"
+										>
+											<?php rezume_icon( 'smartphone', 'h-3.5 w-3.5' ); ?>
+											<span><?php echo esc_html( rezume_t( 'نمای موبایل', 'Mobile' ) ); ?></span>
+										</button>
+									</div>
+								<?php endif; ?>
 
-							<?php if ( $slide_count > 1 ) : ?>
-								<div class="flex items-center gap-1.5" data-desktop-slider-controls>
-									<button type="button" class="rezume-slider-nav-btn !h-9 !w-9" data-slider-prev="project-hero-slider" aria-label="<?php echo esc_attr( rezume_t( 'اسلاید قبلی', 'Previous slide' ) ); ?>">
-										<?php rezume_icon( $is_rtl ? 'chevron-right' : 'chevron-left', 'h-4 w-4' ); ?>
-									</button>
-									<button type="button" class="rezume-slider-nav-btn !h-9 !w-9" data-slider-next="project-hero-slider" aria-label="<?php echo esc_attr( rezume_t( 'اسلاید بعدی', 'Next slide' ) ); ?>">
-										<?php rezume_icon( $is_rtl ? 'chevron-left' : 'chevron-right', 'h-4 w-4' ); ?>
-									</button>
-								</div>
-							<?php endif; ?>
-						</div>
+								<?php if ( $slide_count > 1 ) : ?>
+									<div class="flex items-center gap-1.5" data-desktop-slider-controls>
+										<button type="button" class="rezume-slider-nav-btn !h-9 !w-9" data-slider-prev="project-hero-slider" aria-label="<?php echo esc_attr( rezume_t( 'اسلاید قبلی', 'Previous slide' ) ); ?>">
+											<?php rezume_icon( $is_rtl ? 'chevron-right' : 'chevron-left', 'h-4 w-4' ); ?>
+										</button>
+										<button type="button" class="rezume-slider-nav-btn !h-9 !w-9" data-slider-next="project-hero-slider" aria-label="<?php echo esc_attr( rezume_t( 'اسلاید بعدی', 'Next slide' ) ); ?>">
+											<?php rezume_icon( $is_rtl ? 'chevron-left' : 'chevron-right', 'h-4 w-4' ); ?>
+										</button>
+									</div>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 
 						<div class="rezume-device-stage">
 							<div id="rezume-device-frame" class="rezume-device-frame rezume-device-frame--desktop">
 								<!-- Desktop Slider View -->
 								<div id="rezume-desktop-preview" class="project-hero-shell flex flex-col gap-3">
-									<div class="project-hero-wrap border border-white/12 bg-black/40">
-										<div id="project-hero-slider" class="rezume-slider h-full" data-rezume-slider>
+									<div id="project-hero-slider" class="rezume-slider" data-rezume-slider>
+										<div class="project-hero-wrap border border-white/12 bg-black/40">
 											<div class="rezume-slider-viewport h-full">
 												<div class="rezume-slider-track !gap-0 !p-0 h-full" data-slider-track tabindex="0">
 													<?php
@@ -177,7 +181,7 @@ while ( have_posts() ) :
 																<?php ++$slider_img_index; ?>
 															<?php elseif ( 'video' === $slide['type'] ) : ?>
 																<div class="relative h-full w-full overflow-hidden bg-black">
-																	<?php if ( ! empty( $slide['embed'] ) && class_exists( 'PDM_Project_Fields' ) && PDM_Project_Fields::is_trusted_video_embed_url( $slide['embed'] ) ) : ?>
+																	<?php if ( ! empty( $slide['embed'] ) && rezume_is_trusted_video_embed_url( $slide['embed'] ) ) : ?>
 																		<iframe
 																			src="<?php echo esc_url( $slide['embed'] ); ?>"
 																			title="<?php echo esc_attr( $title ); ?>"
@@ -199,24 +203,36 @@ while ( have_posts() ) :
 													<?php endforeach; ?>
 												</div>
 											</div>
-											<?php if ( $slide_count > 1 ) : ?>
-												<div class="mt-3 flex items-center justify-center gap-2" data-slider-dots></div>
-											<?php endif; ?>
 										</div>
+										<?php if ( $slide_count > 1 ) : ?>
+											<div class="mt-3 flex items-center justify-center gap-2" data-slider-dots></div>
+										<?php endif; ?>
 									</div>
 								</div>
 
-								<!-- Mobile Mockup View (Hidden by default, toggled via Viewport Switcher) -->
+								<!-- Real Mobile Mockup View (Only rendered when a dedicated mobile screenshot exists) -->
 								<?php if ( $mobile_image ) : ?>
 									<div id="rezume-mobile-preview" class="hidden">
 										<div class="project-hero-wrap border border-white/15 bg-black">
-											<img
-												src="<?php echo esc_url( $mobile_image ); ?>"
-												alt="<?php echo esc_attr( sprintf( rezume_t( 'نمای موبایل %s', 'Mobile preview of %s' ), $title ) ); ?>"
-												class="h-full w-full object-cover object-top"
-												loading="lazy"
-												decoding="async"
+											<button
+												type="button"
+												class="lightbox-trigger group relative block h-full w-full cursor-zoom-in border-0 bg-transparent p-0"
+												data-lightbox-group="mobile"
+												data-lightbox-index="0"
+												data-lightbox-src="<?php echo esc_url( $mobile_image['full'] ); ?>"
+												aria-label="<?php echo esc_attr( rezume_t( 'بزرگ‌نمایی نمای موبایل', 'Zoom mobile preview' ) ); ?>"
 											>
+												<img
+													src="<?php echo esc_url( $mobile_image['url'] ); ?>"
+													alt="<?php echo esc_attr( sprintf( rezume_t( 'نمای موبایل %s', 'Mobile preview of %s' ), $title ) ); ?>"
+													class="h-full w-full object-cover object-top"
+													loading="lazy"
+													decoding="async"
+												>
+												<span class="pointer-events-none absolute bottom-3 end-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-myblack/65 text-white opacity-80 backdrop-blur-md transition-opacity group-hover:opacity-100">
+													<?php rezume_icon( 'maximize', 'h-4 w-4' ); ?>
+												</span>
+											</button>
 										</div>
 									</div>
 								<?php endif; ?>
@@ -232,12 +248,15 @@ while ( have_posts() ) :
 				<!-- Project Info & Primary Actions -->
 				<div class="order-2 flex flex-col gap-5 text-start lg:order-1 lg:col-span-6 lg:gap-6">
 					<div class="flex flex-wrap items-center gap-2">
-						<?php if ( $category_name ) : ?>
-							<span class="inline-flex items-center gap-2 rounded-full border border-bn/35 bg-bn/15 px-3.5 py-1.5 text-xs font-semibold text-bn-soft">
-								<?php rezume_icon( 'layers', 'h-3.5 w-3.5' ); ?>
-								<span><?php echo esc_html( $category_name ); ?></span>
-							</span>
-						<?php endif; ?>
+						<?php foreach ( $categories as $cat_term ) : ?>
+							<?php $cat_label = rezume_get_localized_term_name( $cat_term ); ?>
+							<?php if ( '' !== $cat_label ) : ?>
+								<span class="inline-flex items-center gap-1.5 rounded-full border border-bn/35 bg-bn/15 px-3.5 py-1.5 text-xs font-semibold text-bn-soft">
+									<?php rezume_icon( 'layers', 'h-3.5 w-3.5' ); ?>
+									<span><?php echo esc_html( $cat_label ); ?></span>
+								</span>
+							<?php endif; ?>
+						<?php endforeach; ?>
 
 						<?php if ( ! empty( $case_study['metric'] ) ) : ?>
 							<span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">

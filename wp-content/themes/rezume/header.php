@@ -89,7 +89,7 @@ $nav_items = array(
 				<a href="<?php echo esc_url( rezume_lang_switch_url( 'en' ) ); ?>" class="rounded-full px-2.5 py-1 transition-colors <?php echo rezume_is_en() ? 'bg-bn text-white' : 'text-white/80 hover:text-white'; ?>" aria-current="<?php echo rezume_is_en() ? 'page' : 'false'; ?>">EN</a>
 			</div>
 
-			<a href="<?php echo esc_url( rezume_home_anchor( 'contact' ) ); ?>" class="rezume-btn-primary hidden !px-4 !py-2 text-xs sm:inline-flex sm:text-sm" data-magnetic>
+			<a href="<?php echo esc_url( rezume_home_anchor( 'contact' ) ); ?>" class="rezume-btn-primary max-sm:!hidden !px-4 !py-2 text-xs sm:inline-flex sm:text-sm" data-magnetic>
 				<?php echo esc_html( rezume_t( 'تماس با من', 'Contact Me' ) ); ?>
 			</a>
 

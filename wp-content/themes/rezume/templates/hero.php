@@ -53,6 +53,14 @@ $socials = array(
 		'ext'   => true,
 	),
 	array(
+		'url'   => ! empty( trim( (string) ( $hero_opts['social_email'] ?? '' ) ) )
+			? ( 0 === stripos( trim( (string) $hero_opts['social_email'] ), 'mailto:' ) ? trim( (string) $hero_opts['social_email'] ) : 'mailto:' . sanitize_email( (string) $hero_opts['social_email'] ) )
+			: '',
+		'icon'  => 'mail',
+		'label' => rezume_t( 'ایمیل', 'Email' ),
+		'ext'   => false,
+	),
+	array(
 		'url'   => ! empty( trim( (string) ( $hero_opts['social_call'] ?? '' ) ) ) ? 'tel:' . preg_replace( '/[^0-9+]/', '', rezume_to_ascii_digits( (string) $hero_opts['social_call'] ) ) : '',
 		'icon'  => 'phone',
 		'label' => rezume_t( 'تماس تلفنی', 'Call phone' ),
@@ -63,7 +71,7 @@ $socials = array_values(
 	array_filter(
 		$socials,
 		static function ( $item ) {
-			return ! empty( $item['url'] ) && 'tel:' !== $item['url'];
+			return ! empty( $item['url'] ) && 'tel:' !== $item['url'] && 'mailto:' !== $item['url'];
 		}
 	)
 );

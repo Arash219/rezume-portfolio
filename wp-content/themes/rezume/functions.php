@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'REZUME_VERSION', '2.0.0' );
+define( 'REZUME_VERSION', '2.0.4' );
 define( 'REZUME_GSAP_VERSION', '3.15.1' );
 
 /**

@@ -3,11 +3,15 @@
 !.gitignore
 !README.md
 
-# Custom scripts
+# Custom scripts & screenshots
 !scripts/
 !scripts/**
+!docs/
+docs/*
+!docs/screenshots/
+!docs/screenshots/**
 
-# Whitelist custom theme (rezume) & custom plugin (project-demo-manager)
+# Whitelist custom theme (rezume) & custom plugins
 !wp-content/
 wp-content/*
 !wp-content/themes/
@@ -19,6 +23,8 @@ wp-content/themes/*
 wp-content/plugins/*
 !wp-content/plugins/project-demo-manager/
 !wp-content/plugins/project-demo-manager/**
+!wp-content/plugins/rezume-login-shield/
+!wp-content/plugins/rezume-login-shield/**
 
 # Never commit dependencies, archives, backups, or secrets
 **/node_modules/

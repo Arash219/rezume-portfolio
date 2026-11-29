@@ -27,6 +27,7 @@ $thumb_url      = $featured_image ? $featured_image : ( $thumb_id ? (string) wp_
 $full_content   = rezume_get_project_short_desc( $project_id );
 $excerpt        = wp_trim_words( $full_content, 36, '…' );
 $project_title  = rezume_get_localized_title( $project_id );
+$categories     = rezume_get_project_categories( $project_id );
 $tags           = get_the_terms( $project_id, 'post_tag' );
 ?>
 <article class="glass-card glass-card-hover w-full p-4 sm:p-6 lg:p-8" data-gsap-reveal>
@@ -57,6 +58,20 @@ $tags           = get_the_terms( $project_id, 'post_tag' );
 					</span>
 				<?php endif; ?>
 			</div>
+
+			<?php if ( ! empty( $categories ) ) : ?>
+				<div class="flex flex-wrap items-center gap-1.5" aria-label="<?php echo esc_attr( rezume_t( 'حوزه‌های پروژه', 'Project categories' ) ); ?>">
+					<?php foreach ( $categories as $cat_term ) : ?>
+						<?php $cat_label = rezume_get_localized_term_name( $cat_term ); ?>
+						<?php if ( '' !== $cat_label ) : ?>
+							<span class="inline-flex items-center gap-1.5 rounded-full border border-bn/30 bg-bn/10 px-3 py-1 text-xs font-semibold text-bn-soft">
+								<?php rezume_icon( 'layers', 'h-3 w-3' ); ?>
+								<span><?php echo esc_html( $cat_label ); ?></span>
+							</span>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
 
 			<h3 class="text-2xl font-bold leading-snug text-white sm:text-3xl">
 				<a href="<?php echo esc_url( $case_study_url ); ?>" class="transition-colors hover:text-bn-soft">

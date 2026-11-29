@@ -112,33 +112,26 @@
 
 			const sliderId = slider.id;
 			const prevBtns = sliderId
-				? document.querySelectorAll('[data-slider-prev="' + sliderId + '"]')
+				? Array.from(document.querySelectorAll('[data-slider-prev="' + sliderId + '"]'))
 				: [];
 			const nextBtns = sliderId
-				? document.querySelectorAll('[data-slider-next="' + sliderId + '"]')
+				? Array.from(document.querySelectorAll('[data-slider-next="' + sliderId + '"]'))
 				: [];
+			const navWrapper = prevBtns[0] ? prevBtns[0].parentElement : null;
 
 			let activeIndex = 0;
+			let maxIndex = 0;
+			let isScrollable = false;
 
-			function getStepWidth() {
+			function getMetrics() {
 				const first = slides[0];
-				if (!first) {
-					return track.clientWidth;
-				}
 				const style = window.getComputedStyle(track);
 				const gap = parseFloat(style.columnGap || style.gap || '0') || 0;
-				return first.getBoundingClientRect().width + gap;
-			}
-
-			function scrollToIndex(idx) {
-				const count = slides.length;
-				activeIndex = ((idx % count) + count) % count;
-				const distance = activeIndex * getStepWidth();
-				track.scrollTo({
-					left: isRtl ? -distance : distance,
-					behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-				});
-				updateDots();
+				const step = first ? first.getBoundingClientRect().width + gap : track.clientWidth;
+				const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+				const scrollable = maxScroll > 4;
+				const stops = scrollable && step > 0 ? Math.min(slides.length - 1, Math.max(1, Math.ceil((maxScroll - 2) / step))) : 0;
+				return { step, maxScroll, scrollable, maxIdx: stops };
 			}
 
 			function updateDots() {
@@ -152,50 +145,172 @@
 				});
 			}
 
-			if (dotsWrap) {
-				dotsWrap.textContent = '';
-				slides.forEach((_, idx) => {
-					const dot = document.createElement('button');
-					dot.type = 'button';
-					dot.className = 'rezume-slider-dot' + (idx === 0 ? ' is-active' : '');
-					dot.setAttribute('aria-label', (isRtl ? 'اسلاید ' : 'Slide ') + (idx + 1));
-					dot.setAttribute('aria-current', idx === 0 ? 'true' : 'false');
-					dot.addEventListener('click', () => scrollToIndex(idx));
-					dotsWrap.appendChild(dot);
+			function scrollToIndex(idx, instant) {
+				const m = getMetrics();
+				if (!m.scrollable) {
+					activeIndex = 0;
+					return;
+				}
+				const count = m.maxIdx + 1;
+				activeIndex = ((idx % count) + count) % count;
+				const distance = Math.min(m.maxScroll, activeIndex * m.step);
+				track.scrollTo({
+					left: isRtl ? -distance : distance,
+					behavior: instant || prefersReducedMotion() ? 'auto' : 'smooth',
 				});
+				updateDots();
 			}
 
-			prevBtns.forEach((btn) => btn.addEventListener('click', () => scrollToIndex(activeIndex - 1)));
-			nextBtns.forEach((btn) => btn.addEventListener('click', () => scrollToIndex(activeIndex + 1)));
+			function syncControls() {
+				const m = getMetrics();
+				isScrollable = m.scrollable;
+				maxIndex = m.maxIdx;
+				activeIndex = Math.min(activeIndex, maxIndex);
 
-			// RTL-aware keyboard arrows when slider track has focus.
-			track.addEventListener('keydown', (e) => {
-				if (e.key === 'ArrowLeft') {
-					e.preventDefault();
-					scrollToIndex(activeIndex + (isRtl ? 1 : -1));
-				} else if (e.key === 'ArrowRight') {
-					e.preventDefault();
-					scrollToIndex(activeIndex + (isRtl ? -1 : 1));
+				track.classList.toggle('is-draggable', isScrollable);
+				if (navWrapper) {
+					navWrapper.classList.toggle('hidden', !isScrollable);
+				}
+
+				if (dotsWrap) {
+					dotsWrap.classList.toggle('hidden', !isScrollable);
+					const needed = isScrollable ? maxIndex + 1 : 0;
+					if (dotsWrap.childElementCount !== needed) {
+						dotsWrap.textContent = '';
+						for (let idx = 0; idx < needed; idx++) {
+							const dot = document.createElement('button');
+							dot.type = 'button';
+							dot.className = 'rezume-slider-dot' + (idx === activeIndex ? ' is-active' : '');
+							dot.setAttribute('aria-label', (isRtl ? 'اسلاید ' : 'Slide ') + (idx + 1));
+							dot.setAttribute('aria-current', idx === activeIndex ? 'true' : 'false');
+							dot.addEventListener('click', () => scrollToIndex(idx, false));
+							dotsWrap.appendChild(dot);
+						}
+					} else {
+						updateDots();
+					}
+				}
+			}
+
+			prevBtns.forEach((btn) => btn.addEventListener('click', () => scrollToIndex(activeIndex - 1, false)));
+			nextBtns.forEach((btn) => btn.addEventListener('click', () => scrollToIndex(activeIndex + 1, false)));
+
+			// Smooth Desktop Mouse Click-and-Drag (preserves native touch swipe on mobile).
+			let isPointerDown = false;
+			let didDrag = false;
+			let startX = 0;
+			let startScrollLeft = 0;
+
+			track.addEventListener('pointerdown', (e) => {
+				if (!isScrollable || e.pointerType !== 'mouse' || e.button !== 0) {
+					return;
+				}
+				if (e.target.closest('button, a, input, textarea, select, iframe, video')) {
+					return;
+				}
+				isPointerDown = true;
+				didDrag = false;
+				startX = e.clientX;
+				startScrollLeft = track.scrollLeft;
+				track.classList.add('is-dragging');
+				if (track.setPointerCapture) {
+					track.setPointerCapture(e.pointerId);
 				}
 			});
 
-			// Sync active dot on touch/scroll snap.
+			track.addEventListener('pointermove', (e) => {
+				if (!isPointerDown) {
+					return;
+				}
+				const deltaX = e.clientX - startX;
+				if (Math.abs(deltaX) > 5) {
+					didDrag = true;
+				}
+				track.scrollLeft = startScrollLeft - deltaX;
+			});
+
+			function finishDrag(e) {
+				if (!isPointerDown) {
+					return;
+				}
+				isPointerDown = false;
+				track.classList.remove('is-dragging');
+				if (e && track.hasPointerCapture && track.hasPointerCapture(e.pointerId)) {
+					track.releasePointerCapture(e.pointerId);
+				}
+
+				const deltaX = e ? e.clientX - startX : 0;
+				const m = getMetrics();
+				if (m.scrollable && m.step > 0) {
+					const offset = Math.abs(track.scrollLeft);
+					let targetIdx = Math.round(offset / m.step);
+					if (Math.abs(deltaX) > 45 && targetIdx === activeIndex) {
+						const forward = isRtl ? deltaX > 0 : deltaX < 0;
+						targetIdx = Math.max(0, Math.min(m.maxIdx, activeIndex + (forward ? 1 : -1)));
+					}
+					scrollToIndex(targetIdx, false);
+				}
+			}
+
+			track.addEventListener('pointerup', finishDrag);
+			track.addEventListener('pointercancel', finishDrag);
+
+			// Prevent accidental clicks (e.g. lightbox triggers) immediately after mouse drag.
+			track.addEventListener(
+				'click',
+				(e) => {
+					if (didDrag) {
+						e.preventDefault();
+						e.stopPropagation();
+						didDrag = false;
+					}
+				},
+				true
+			);
+
+			// RTL-aware keyboard arrows when slider track has focus.
+			track.addEventListener('keydown', (e) => {
+				if (!isScrollable) {
+					return;
+				}
+				if (e.key === 'ArrowLeft') {
+					e.preventDefault();
+					scrollToIndex(activeIndex + (isRtl ? 1 : -1), false);
+				} else if (e.key === 'ArrowRight') {
+					e.preventDefault();
+					scrollToIndex(activeIndex + (isRtl ? -1 : 1), false);
+				}
+			});
+
+			// Sync active dot on scroll/touch snap.
 			let scrollTimer = null;
 			track.addEventListener(
 				'scroll',
 				() => {
+					if (isPointerDown) {
+						return;
+					}
 					window.clearTimeout(scrollTimer);
 					scrollTimer = window.setTimeout(() => {
-						const step = getStepWidth();
-						if (step > 0) {
+						const m = getMetrics();
+						if (m.scrollable && m.step > 0) {
 							const offset = Math.abs(track.scrollLeft);
-							activeIndex = Math.min(slides.length - 1, Math.round(offset / step));
+							activeIndex = Math.min(m.maxIdx, Math.round(offset / m.step));
 							updateDots();
 						}
 					}, 90);
 				},
 				{ passive: true }
 			);
+
+			if (typeof ResizeObserver !== 'undefined') {
+				const ro = new ResizeObserver(syncControls);
+				ro.observe(track);
+			} else {
+				window.addEventListener('resize', syncControls, { passive: true });
+			}
+
+			syncControls();
 		});
 	}
 
