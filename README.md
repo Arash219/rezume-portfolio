@@ -1,6 +1,8 @@
 # Rezume Portfolio (`rezume` v2.0.4 + `project-demo-manager` v2.2.0 + `rezume-login-shield` v1.0.0)
 
-وب‌سایت رزومه و نمونه‌کار اختصاصی **آرش هلاله** (`arash-h.ir`) — طراحی‌شده با سیستم **Refined Deep Glass 2.0**، انیمیشن‌های **GSAP v3 + ScrollTrigger**، دوزبانه **فارسی (RTL) / انگلیسی (LTR)**، بدون وابستگی به CDN خارجی و ایمن‌سازی‌شده طبق چک‌لیست OWASP / WordPress Security.
+وب‌سایت زنده رزومه و نمونه‌کار اختصاصی **آرش هلاله** ([arash-h.ir](https://arash-h.ir/)) — بازطراحی‌شده با سیستم **Refined Deep Glass 2.0**، انیمیشن‌های **GSAP v3 + ScrollTrigger**، دوزبانه کامل **فارسی (RTL) / انگلیسی (LTR)**، بدون CDN خارجی و ایمن‌سازی‌شده طبق چک‌لیست OWASP / WordPress Security.
+
+> روی سایت زنده [arash-h.ir](https://arash-h.ir/)، ۱۰ پروژه شاخص (از جمله داستان اهواز، دکان اهواز، پانا استودیو V1/V2/V3، کوییزو، ITJonoob، قالب پیشرو، انتخابگر کوین و گیم‌شارک) به‌صورت دوزبانه با ساختار مطالعه موردی و نمایش دسکتاپ/موبایل منتشر شده‌اند. پکیج محتوای آماده برای افزودن پروژه جدید **`Gerätiv Tech`** در `demos/releases/PORTFOLIO-CONTENT-PACK.md` نگهداری می‌شود.
 
 ## پیش‌نمایش (Screenshots)
 
